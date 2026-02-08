@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi Valentín? 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #ff6b9d;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        .gif-container {
+            margin: 30px 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .gif-container img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 18px 45px;
+            font-size: 1.3em;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .btn-no:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.4);
+        }
+
+        .video-container {
+            display: none;
+            margin-top: 30px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .video-container.show {
+            display: block;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        iframe {
+            width: 100%;
+            height: 315px;
+            border: none;
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 9999;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: fall 4s linear;
+            opacity: 0;
+        }
+
+        @keyframes fall {
+            0% {
+                top: -10%;
+                opacity: 1;
+            }
+            100% {
+                top: 110%;
+                opacity: 0;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .subtitle {
+                font-size: 1em;
+            }
+
+            button {
+                padding: 15px 35px;
+                font-size: 1.1em;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <h1>💕 ¿Quieres ser mi Valentín? 💕</h1>
+        <p class="subtitle">Este 21 de febrero quiero que sea especial ✨</p>
+        
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcDhvbTN3dGZqZnB4NzJrYmE4Y3E3cWM5ZHZ6bTBjZm5mNXBxMG5xZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif" alt="Cute gif">
+        </div>
+
+        <div class="buttons-container" id="buttonsContainer">
+            <button class="btn-yes" onclick="handleYes()">Sí! 💖</button>
+            <button class="btn-no" id="noButton" onclick="handleNo()">No</button>
+        </div>
+
+        <div class="video-container" id="videoContainer">
+            <iframe 
+                id="youtubeVideo"
+                src="" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+
+    <script>
+        const noResponses = [
+            "¿Estás segura? 🥺",
+            "¿Quizás quieres decir que sí? 😊",
+            "Piénsalo bien... 💭",
+            "¿De verdad? 😢",
+            "Dale otra oportunidad 🙏",
+            "¿No me darás una chance? 💔",
+            "Creo que el botón correcto es el otro 👉",
+            "¿Y si lo intentamos? 🌟",
+            "Sé que en el fondo quieres decir sí 😌",
+            "El botón de 'Sí' se ve más bonito ✨",
+            "¿Segura segura? 🤔",
+            "Tu corazón dice sí 💝",
+            "Última oportunidad... 🎯",
+            "Ok, pero piénsalo bien 💕"
+        ];
+
+        let noClickCount = 0;
+
+        function handleYes() {
+            // Ocultar botones
+            document.getElementById('buttonsContainer').classList.add('hidden');
+            
+            // Cambiar título
+            document.querySelector('h1').innerHTML = '¡Sabía que dirías que sí! 🎉💕';
+            document.querySelector('.subtitle').innerHTML = '¡Seremos los mejores Valentines! 💖✨';
+            
+            // Mostrar video de YouTube - CAMBIA ESTE ENLACE POR EL TUYO
+            const videoContainer = document.getElementById('videoContainer');
+            const youtubeVideo = document.getElementById('youtubeVideo');
+            
+            // Extrae el ID del video de YouTube de tu enlace
+            // Por ejemplo, si tu enlace es: https://www.youtube.com/watch?v=dQw4w9WgXcQ
+            // El ID es: dQw4w9WgXcQ
+            const videoId = '1ckYVN3W7Go'; // CAMBIA ESTO por el ID de tu video
+            
+            youtubeVideo.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+            videoContainer.classList.add('show');
+            
+            // Crear corazones cayendo
+            createHearts();
+        }
+
+        function handleNo() {
+            const noButton = document.getElementById('noButton');
+            
+            if (noClickCount < noResponses.length) {
+                noButton.textContent = noResponses[noClickCount];
+                noClickCount++;
+                
+                // Hacer que el botón se mueva un poco
+                noButton.style.transform = 'scale(0.9)';
+                setTimeout(() => {
+                    noButton.style.transform = 'scale(1)';
+                }, 100);
+            } else {
+                // Después de todos los intentos, cambiar a "Sí"
+                noButton.textContent = '¡Definitivamente Sí! 😄';
+                noButton.onclick = handleYes;
+                noButton.classList.remove('btn-no');
+                noButton.classList.add('btn-yes');
+            }
+        }
+
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const heartSymbols = ['❤️', '💕', '💖', '💗', '💓', '💝'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                    heartsContainer.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 5000);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
